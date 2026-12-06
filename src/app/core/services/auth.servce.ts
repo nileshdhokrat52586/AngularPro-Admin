@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { AuthResponse, LoginRequest } from '../../models/auth.model';
+import { AuthResponse, LoginRequest, SignupRequest } from '../../models/auth.model';
 import { Observable, tap } from 'rxjs';
 
 @Injectable({
@@ -9,10 +9,10 @@ import { Observable, tap } from 'rxjs';
 export class Auth {
   private http = inject(HttpClient);
 
-  private apiUrl = 'https://dummyjson.com/auth';
+  private apiUrl = 'https://dummyjson.com';
 
   login(payload: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, payload).pipe(
+    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/login`, payload).pipe(
       tap((response) => {
         sessionStorage.setItem('accessToken', response.accessToken);
         sessionStorage.setItem('refershToken', response.refershToken);
@@ -20,8 +20,12 @@ export class Auth {
     );
   }
 
+  signup(payload: SignupRequest) {
+    return this.http.post(`${this.apiUrl}/users/add`, payload);
+  }
+
   getCurrentUser(): Observable<AuthResponse> {
-    return this.http.get<AuthResponse>(`${this.apiUrl}/me`);
+    return this.http.get<AuthResponse>(`${this.apiUrl}/auth/me`);
   }
 
   logout(): void {
