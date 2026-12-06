@@ -1,1 +1,10 @@
-<p>admin-layout works!</p>
+<div class="min-h-screen bg-gray-100 dark:bg-gray-950">
+  <app-header />
+  <div class="flex min-h-[calc(100vh-64px)]">
+    <app-sidebar />
+    <main class="flex-1 overflow-x-hidden p-6">
+      <router-outlet />
+    </main>
+  </div>
+  <app-footer />
+</div>
