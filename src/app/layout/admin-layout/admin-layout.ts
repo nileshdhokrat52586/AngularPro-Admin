@@ -1,8 +1,12 @@
 import { Component } from '@angular/core';
+import { Header } from '../../shared/components/header/header';
+import { Sidebar } from '../../shared/components/sidebar/sidebar';
+import { RouterOutlet } from '@angular/router';
+import { Footer } from '../../shared/components/footer/footer';
 
 @Component({
   selector: 'app-admin-layout',
-  imports: [],
+  imports: [Header, Sidebar, RouterOutlet, Footer],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })
