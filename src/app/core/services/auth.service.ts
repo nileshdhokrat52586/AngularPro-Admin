@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { AuthResponse, LoginRequest, SignupRequest } from '../../models/auth.model';
-import { Observable, tap } from 'rxjs';
+import { AuthResponse, AuthUser, LoginRequest, SignupRequest } from '../../models/auth.model';
+import { catchError, Observable, of, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -39,5 +39,17 @@ export class Auth {
 
   isAuthenticated(): boolean {
     return !!this.getToken();
+  }
+
+  restoreSession(): Observable<AuthUser | null> {
+    if (!this.getToken()) {
+      return of(null);
+    }
+    return this.getCurrentUser().pipe(
+      catchError(() => {
+        this.logout();
+        return of(null);
+      }),
+    );
   }
 }

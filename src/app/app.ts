@@ -4,7 +4,7 @@ import { AdminLayout } from './layout/admin-layout/admin-layout';
 
 @Component({
   selector: 'app-root',
-  imports: [AdminLayout],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

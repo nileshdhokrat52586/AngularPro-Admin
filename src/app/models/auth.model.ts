@@ -8,7 +8,7 @@ export interface AuthUser {
   id: number;
   username: string;
   email: string;
-  firstname: string;
+  firstName: string;
   lastName: string;
   gender: string;
   image: string;
