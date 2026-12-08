@@ -12,6 +12,7 @@ import { authInterceptor } from './core/interceptors/auth-interceptor';
 import { Auth, Redux } from './core/services';
 import { firstValueFrom, tap } from 'rxjs';
 import { loginSuccess } from './store/auth/auth.slice';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -31,5 +32,6 @@ export const appConfig: ApplicationConfig = {
         ),
       );
     }),
+    provideCharts(withDefaultRegisterables()),
   ],
 };

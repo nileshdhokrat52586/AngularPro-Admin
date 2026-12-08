@@ -47,6 +47,27 @@
           </h2>
         </div>
       </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-xl bg-white p-5 shadow-sm">
+          <h2 class="mb-5 text-lg font-semibold text-gray-800">Users vs Posts</h2>
+          <div class="h-72">
+            <canvas
+              baseChart
+              [type]="'doughnut'"
+              [data]="userChartData"
+              [options]="userChartOptions"
+            ></canvas>
+          </div>
+        </div>
+        <div class="rounded-xl bg-white p-5 shadow-sm">
+          <h2 class="mb-5 text-lg font-semibold text-gray-800">Engagement Overview</h2>
+          <div class="h-72">
+            <canvas baseChart [type]="'bar'" [data]="likesChartData" [options]=""></canvas>
+          </div>
+        </div>
+      </div>
+
       <div class="rounded-xl bg-white p-5 shadow-sm">
         <h2 class="mb-4 text-3xl font-bold text-gray-800">Recent Users</h2>
         <div class="overflow-x-auto">
@@ -77,9 +98,9 @@
           </table>
         </div>
       </div>
+
       <div class="rounded-xl bg-white p-5 shadow-sm">
         <h2 class="mb-4 text-lg font-semibold text-gray-800">Recent Posts</h2>
-
         <div class="space-y-4">
           @for (post of dashboard.posts; track post.id) {
             <div class="border-b pb-4 last:border-0 last:pb-0">
