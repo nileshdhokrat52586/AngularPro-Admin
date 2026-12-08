@@ -1,1 +1,104 @@
-<p>dashboard works!</p>
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-white">Dashboard</h1>
+    <p class="mt-1 text-sm text-gray-200">Welcome back! Here's your application overview</p>
+  </div>
+
+  @if (dashboard$ | async; as dashboard) {
+    @if (dashboard.loading) {
+      <div class="rounded-xl bg-white p-10 text-center shadow-sm">
+        <p class="text-gray-500">Loading dashboard...</p>
+      </div>
+    }
+
+    @if (dashboard.error) {
+      <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-red-600">
+        {{ dashboard.error }}
+        <button type="button" (click)="loadDashboard()" class="ml-3 font-semibold underline">
+          Retry
+        </button>
+      </div>
+    }
+
+    @if (!dashboard.loading && !dashboard.error && dashboard.stats) {
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-xl bg-white p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Total Users</p>
+          <h2 class="mt-2 text-3xl font-bold text-gray-800">
+            {{ dashboard.stats.totalUsers }}
+          </h2>
+        </div>
+        <div class="rounded-xl bg-white p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Total Posts</p>
+          <h2 class="mt-2 text-3xl font-bold text-gray-800">
+            {{ dashboard.stats.totalPosts }}
+          </h2>
+        </div>
+        <div class="rounded-xl bg-white p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Total Likes</p>
+          <h2 class="mt-2 text-3xl font-bold text-gray-800">
+            {{ dashboard.stats.totalLikes | number }}
+          </h2>
+        </div>
+        <div class="rounded-xl bg-white p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Total Views</p>
+          <h2 class="mt-2 text-3xl font-bold text-gray-800">
+            {{ dashboard.stats.totalViews | number }}
+          </h2>
+        </div>
+      </div>
+      <div class="rounded-xl bg-white p-5 shadow-sm">
+        <h2 class="mb-4 text-3xl font-bold text-gray-800">Recent Users</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b bg-gray-50 text-gray-500">
+              <tr>
+                <th class="p-3">User</th>
+                <th class="p-3">Email</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of dashboard.users; track user.id) {
+                <tr class="border-b last:border-0">
+                  <td class="flex items-center gap-3 p-3">
+                    <img
+                      [src]="user.image"
+                      [alt]="user.firstName"
+                      class="h-9 w-9 rounded-full object-cover"
+                    />
+                    <span class="font-medium text-gray-800">
+                      {{ user.firstName }} {{ user.lastName }}
+                    </span>
+                  </td>
+                  <td class="p-3 text-gray-500">{{ user.email }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="rounded-xl bg-white p-5 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold text-gray-800">Recent Posts</h2>
+
+        <div class="space-y-4">
+          @for (post of dashboard.posts; track post.id) {
+            <div class="border-b pb-4 last:border-0 last:pb-0">
+              <h3 class="font-semibold text-gray-800">
+                {{ post.title }}
+              </h3>
+
+              <p class="mt-1 text-sm text-gray-500">
+                {{ post.body }}
+              </p>
+
+              <div class="mt-2 flex gap-4 text-xs text-gray-500">
+                <span>Likes: {{ post.reactions.likes }}</span>
+                <span>Views: {{ post.views | number }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>
