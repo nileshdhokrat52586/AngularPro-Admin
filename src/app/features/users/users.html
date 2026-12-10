@@ -1,1 +1,113 @@
-<p>users works!</p>
+<div class="space-y-6">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800 dark:text-white">User Management</h1>
+      <p class="mt-1 text-sm text-gray-500">Manage your application users</p>
+    </div>
+    <button type="button" class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+      + Add User
+    </button>
+  </div>
+
+  <div class="rounded-xl bg-white p-4 shadow-sm dark:bg-gray-900">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()"
+      placeholder="Search by name or email"
+      class="w-full rounded-lg border border-gray-200 px-4 py-3 outline-none focus:border-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white sm:max-w-sm"
+    />
+    <button
+      type="button"
+      (click)="onSearch()"
+      class="ml-2 rounded-lg bg-indigo-600 px-4 py-3 text-white"
+    >
+      Search
+    </button>
+  </div>
+  @if (users$ | async; as state) {
+    @if (state.loading) {
+      <div class="rounded-xl bg-white p-8 text-center dark:bg-gray-900">Loading users....</div>
+    }
+    @if (state.error) {
+      <div class="rounded-lg bg-red-50 p-4 text-red-600">
+        {{ state.error }}
+        <button (click)="loadUsers()" class="ml-2 underlineß">Retry</button>
+      </div>
+    }
+    @if (!state.loading && !state.error) {
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm dark:bg-gray-900">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 text-gray-500 dark:bg-gray-600">
+              <tr>
+                <th class="p-4">User</th>
+                <th class="p-4">Email</th>
+                <th class="p-4">Username</th>
+                <th class="p-4">Age</th>
+                <th class="p-4">Gender</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of state.users; track user.id) {
+                @if (
+                  !searchTerm ||
+                  (user.firstName + ' ' + user.lastName + ' ' + user.email + ' ' + user.username)
+                    .toLowerCase()
+                    .includes(searchTerm.toLowerCase())
+                ) {
+                  <tr class="border-t border-gray-100 dark:border-gray-800">
+                    <td class="flex items-center gap-3 p-4">
+                      <img
+                        [src]="user.image"
+                        [alt]="user.firstName"
+                        class="h-10 w-10 rounded-full object-cover"
+                      />
+                      <span class="font-medium text-gray-800 dark:text-white">
+                        {{ user.firstName }} {{ user.lastName }}
+                      </span>
+                    </td>
+                    <td class="p-4 text-gray-500">{{ user.email }}</td>
+                    <td class="p-4 text-gray-500">{{ user.username }}</td>
+                    <td class="p-4 text-gray-500">{{ user.age }}</td>
+                    <td class="p-4 text-gray-500">{{ user.gender }}</td>
+                  </tr>
+                }
+              } @empty {
+                <tr>
+                  <td class="p-8 text-center text-gray-500" colspan="5">Np users found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between border-t p-4 dark:border-gray-800">
+          <p class="text-sm text-gray-500">Total users:{{ state.total }}</p>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              [disabled]="currentPage === 1"
+              (click)="changePage(currentPage - 1)"
+              class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40"
+            >
+              Previous
+            </button>
+            <span class="px-3 py-2 text-sm">
+              Page {{ currentPage }} of
+              {{ Math.ceil(state.total / pageSize) }}
+            </span>
+            <button
+              type="button"
+              [disabled]="currentPage * pageSize >= state.total"
+              (click)="changePage(currentPage + 1)"
+              class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

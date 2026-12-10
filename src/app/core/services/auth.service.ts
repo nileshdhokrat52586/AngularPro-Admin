@@ -10,7 +10,7 @@ import { API_CONSTANTS } from '../constants/api.constants';
 export class Auth {
   private http = inject(HttpClient);
 
-  private apiUrl = `${API_CONSTANTS}`;
+  private apiUrl = `${API_CONSTANTS.BASE_URL}`;
 
   login(payload: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/auth/login`, payload).pipe(
