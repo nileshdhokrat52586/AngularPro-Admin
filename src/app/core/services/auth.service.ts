@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { AuthResponse, AuthUser, LoginRequest, SignupRequest } from '../../models/auth.model';
 import { catchError, Observable, of, tap } from 'rxjs';
+import { API_CONSTANTS } from '../constants/api.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +10,7 @@ import { catchError, Observable, of, tap } from 'rxjs';
 export class Auth {
   private http = inject(HttpClient);
 
-  private apiUrl = 'https://dummyjson.com';
+  private apiUrl = `${API_CONSTANTS}`;
 
   login(payload: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/auth/login`, payload).pipe(
