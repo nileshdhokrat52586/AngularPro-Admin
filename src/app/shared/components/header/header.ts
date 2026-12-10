@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Auth, Redux } from '../../../core/services';
 import { logout } from '../../../store/auth/auth.slice';
+import { toggleTheme } from '../../../store/theme/theme.slice';
 
 @Component({
   selector: 'app-header',
@@ -18,5 +19,9 @@ export class Header {
     this.authService.logout();
     this.redux.dispatch(logout());
     this.router.navigate(['./login']);
+  }
+
+  toggleDarkMode(): void {
+    this.redux.dispatch(toggleTheme());
   }
 }
