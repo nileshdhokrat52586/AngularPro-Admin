@@ -7,38 +7,43 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormConfig } from '../../../models/dynamic-form.model';
+import { LucideAngularModule, X } from 'lucide-angular';
 
 @Component({
   selector: 'app-dynamic-form',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideAngularModule],
   templateUrl: './dynamic-form..html',
   styleUrl: './dynamic-form.css',
 })
 export class DynamicForm implements OnChanges {
-  ngOnChanges(changes: SimpleChanges): void {
-    throw new Error('Method not implemented.');
-  }
   private fb = inject(FormBuilder);
+  readonly X = X;
 
   @Input() config!: FormConfig;
   @Input() initialData: Record<string, any> = {};
 
   @Output() formSubmit = new EventEmitter<any>();
+  @Output() cancel = new EventEmitter<void>();
 
   form!: FormGroup;
 
-  ngOnChange(changes: SimpleChanges) {
+  ngOnChanges(changes: SimpleChanges): void {
     if (changes['config'] && this.config) {
-      const controls: Record<string, any> = {};
+      const controls: Record<string, FormControl> = {};
 
       this.config.fields.forEach((field) => {
-        controls[field.name] = [this.initialData?.[field.name] ?? '', field.validators ?? []];
+        controls[field.name] = new FormControl(
+          this.initialData?.[field.name] ?? (field.type === 'number' ? null : ''),
+          field.validators ?? [],
+        );
       });
-      this.form = this.fb.group(controls);
+
+      this.form = new FormGroup(controls);
     }
+
     if (changes['initialData'] && this.form) {
       this.form.patchValue(this.initialData ?? {});
     }
@@ -50,5 +55,9 @@ export class DynamicForm implements OnChanges {
       return;
     }
     this.formSubmit.emit(this.form.getRawValue());
+  }
+
+  onCancel() {
+    this.cancel.emit();
   }
 }

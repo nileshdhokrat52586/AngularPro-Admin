@@ -1,38 +1,77 @@
 @if (form) {
   <div class="rounded-xl bg-white p-6 shadow-sm">
-    <h2 class="text-xl font-semibold mb-6">{{ config.title }}</h2>
+    <div class="flex items-center justify-between py-3 dark:border-gray-700">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-900">
+        {{ config.title }}
+      </h2>
+
+      <button
+        type="button"
+        (click)="onCancel()"
+        aria-label="Close form"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
+      >
+        <lucide-angular [img]="X" [size]="20"></lucide-angular>
+      </button>
+    </div>
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
       @for (field of config.fields; track field.name) {
         <div>
           <label class="block text-sm font-medium mb-2">
             {{ field.label }}
           </label>
-          @if (field.type === 'textarea') {
-            <textarea
-              [formControlName]="field.name"
-              [placeholder]="field.placehoder || ''"
-              rows="4"
-              class="w-full rounded-lg border border-gray-300 px-4 py-3"
-            ></textarea>
-          } @else {
-            <input
-              [type]="field.type"
-              [formControlName]="field.name"
-              [placeholder]="field.placehoder || ''"
-              class="w-full rounded-lg border border-gray-300 px-4 py-3"
-            />
+          @switch (field.type) {
+            @case ('textarea') {
+              <textarea
+                [formControlName]="field.name"
+                [placeholder]="field.placeholder || ''"
+                rows="4"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3"
+              ></textarea>
+            }
+            @case ('select') {
+              <select
+                [formControlName]="field.name"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-400 outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="" disabled>
+                  {{ field.placeholder || 'Select ' + field.label }}
+                </option>
+                @for (option of field.options; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            }
+            @default {
+              <input
+                [type]="field.type"
+                [formControlName]="field.name"
+                [placeholder]="field.placeholder || ''"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3"
+              />
+            }
           }
           @if (form.get(field.name)?.touched && form.get(field.name)?.invalid) {
             <p class="mt-1 text-sm text-red-500">{{ field.label }} is required or invalid</p>
           }
         </div>
       }
-      <button
-        type="submit"
-        class="rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
-      >
-        {{ config.submitLabel }}
-      </button>
+      <div class="flex justify-end gap-3 pt-4">
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="rounded-lg border px-5 py-2.5 text-gray-600 hover:bg-gray-100"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
+        >
+          {{ config.submitLabel }}
+        </button>
+      </div>
     </form>
   </div>
 }
