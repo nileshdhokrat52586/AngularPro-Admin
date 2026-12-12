@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Redux, User } from '../../core/services';
 import { usersFaliure, usersStart, usersSuccess } from '../../store/users/users.slice';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-users',
@@ -14,6 +14,7 @@ export class Users {
   Math = Math;
   private userService = inject(User);
   private redux = inject(Redux);
+  private fb = inject(FormBuilder);
 
   users$ = this.redux.users$;
 

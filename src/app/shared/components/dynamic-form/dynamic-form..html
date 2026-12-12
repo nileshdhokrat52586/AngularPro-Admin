@@ -1,0 +1,38 @@
+@if (form) {
+  <div class="rounded-xl bg-white p-6 shadow-sm">
+    <h2 class="text-xl font-semibold mb-6">{{ config.title }}</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+      @for (field of config.fields; track field.name) {
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            {{ field.label }}
+          </label>
+          @if (field.type === 'textarea') {
+            <textarea
+              [formControlName]="field.name"
+              [placeholder]="field.placehoder || ''"
+              rows="4"
+              class="w-full rounded-lg border border-gray-300 px-4 py-3"
+            ></textarea>
+          } @else {
+            <input
+              [type]="field.type"
+              [formControlName]="field.name"
+              [placeholder]="field.placehoder || ''"
+              class="w-full rounded-lg border border-gray-300 px-4 py-3"
+            />
+          }
+          @if (form.get(field.name)?.touched && form.get(field.name)?.invalid) {
+            <p class="mt-1 text-sm text-red-500">{{ field.label }} is required or invalid</p>
+          }
+        </div>
+      }
+      <button
+        type="submit"
+        class="rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
+      >
+        {{ config.submitLabel }}
+      </button>
+    </form>
+  </div>
+}
