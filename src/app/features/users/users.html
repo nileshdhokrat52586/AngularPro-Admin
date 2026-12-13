@@ -61,14 +61,14 @@
                     .toLowerCase()
                     .includes(searchTerm.toLowerCase())
                 ) {
-                  <tr class="border-t border-gray-100 dark:border-gray-800">
+                  <tr class="border-t border-gray-100 dark:border-gray-700">
                     <td class="flex items-center gap-3 p-4">
                       <img
                         [src]="user.image"
                         [alt]="user.firstName"
                         class="h-10 w-10 rounded-full object-cover"
                       />
-                      <span class="font-medium text-gray-800 dark:text-white">
+                      <span class="font-medium text-gray-700 dark:text-white">
                         {{ user.firstName }} {{ user.lastName }}
                       </span>
                     </td>
@@ -96,18 +96,18 @@
           </table>
         </div>
 
-        <div class="flex items-center justify-between border-t p-4 dark:border-gray-800">
+        <div class="flex items-center justify-between border-t p-4 dark:border-gray-700">
           <p class="text-sm text-gray-500">Total users:{{ state.total }}</p>
           <div class="flex gap-2">
             <button
               type="button"
               [disabled]="currentPage === 1"
               (click)="changePage(currentPage - 1)"
-              class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40"
+              class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40 dark:text-white"
             >
               Previous
             </button>
-            <span class="px-3 py-2 text-sm">
+            <span class="px-3 py-2 text-sm dark:text-white">
               Page {{ currentPage }} of
               {{ Math.ceil(state.total / pageSize) }}
             </span>
@@ -115,7 +115,7 @@
               type="button"
               [disabled]="currentPage * pageSize >= state.total"
               (click)="changePage(currentPage + 1)"
-              class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40"
+              class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40 dark:text-white"
             >
               Next
             </button>
