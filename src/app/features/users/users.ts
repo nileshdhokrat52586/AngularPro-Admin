@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Redux, User } from '../../core/services';
 import {
   addUserSuccess,
+  deleteUserSuccess,
   setSelectedUser,
   updateUsersSuccess,
   usersFaliure,
@@ -13,10 +14,11 @@ import { FormBuilder, FormsModule, Validators } from '@angular/forms';
 import { FormConfig } from '../../models/dynamic-form.model';
 import { UsersResponse, User as UserInterface } from '../../models/user.model';
 import { DynamicForm } from '../../shared/components/dynamic-form/dynamic-form';
+import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
 
 @Component({
   selector: 'app-users',
-  imports: [CommonModule, FormsModule, DynamicForm],
+  imports: [CommonModule, FormsModule, DynamicForm, LucideAngularModule],
   templateUrl: './users.html',
   styleUrl: './users.css',
 })
@@ -26,6 +28,8 @@ export class Users {
   private redux = inject(Redux);
 
   users$ = this.redux.users$;
+  readonly Pencil = Pencil;
+  readonly Trash2 = Trash2;
 
   searchTerm = '';
   currentPage = 1;
@@ -172,6 +176,19 @@ export class Users {
     };
 
     this.showForm = true;
+  }
+  deleteUser(user: UserInterface) {
+    const confirmed = confirm(`Are you sure you want to delete ${user.firstName} ${user.lastName}`);
+    if (!confirmed) return;
+
+    this.userService.deleteUser(user.id).subscribe({
+      next: () => {
+        this.redux.dispatch(deleteUserSuccess(user.id));
+      },
+      error: (err) => {
+        console.error('Delete user failed:', err);
+      },
+    });
   }
 
   closeForm() {
