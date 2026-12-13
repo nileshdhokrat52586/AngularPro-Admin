@@ -125,21 +125,11 @@
     }
   }
   @if (showForm) {
-    <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      (click)="closeForm()"
-    >
-      <div
-        class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-2xl dark:bg-gray-900"
-        (click)="$event.stopPropagation()"
-      >
-        <app-dynamic-form
-          [config]="userFormConfig"
-          [initialData]="selectedUser || []"
-          (formSubmit)="saveUser($event)"
-          (cancel)="closeForm()"
-        />
-      </div>
-    </div>
+    <app-dynamic-form
+      [config]="userFormConfig"
+      [initialData]="selectedUser || []"
+      (formSubmit)="saveUser($event)"
+      (cancel)="closeForm()"
+    />
   }
 </div>

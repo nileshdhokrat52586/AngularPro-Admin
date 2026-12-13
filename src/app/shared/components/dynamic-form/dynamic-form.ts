@@ -60,4 +60,8 @@ export class DynamicForm implements OnChanges {
   onCancel() {
     this.cancel.emit();
   }
+  onClose(): void {
+    this.form.reset();
+    this.cancel.emit();
+  }
 }
