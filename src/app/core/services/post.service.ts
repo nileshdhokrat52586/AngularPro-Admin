@@ -12,22 +12,22 @@ export class Post {
   private apiUrl = `${API_CONSTANTS.BASE_URL}`;
 
   getPosts(limit = 10, skip = 0): Observable<PostResponse> {
-    return this.http.get<PostResponse>(`${this.apiUrl}/post?limit=${limit}$skip=${skip}`);
+    return this.http.get<PostResponse>(`${this.apiUrl}/posts?limit=${limit}&skip=${skip}`);
   }
 
   getPostById(id: number): Observable<PostInterface> {
-    return this.http.get<PostInterface>(`${this.apiUrl}/post/${id}`);
+    return this.http.get<PostInterface>(`${this.apiUrl}/posts/${id}`);
   }
 
   createPost(payload: CreatePostRequest): Observable<PostResponse> {
-    return this.http.post<PostResponse>(`${this.apiUrl}/post/add`, payload);
+    return this.http.post<PostResponse>(`${this.apiUrl}/posts/add`, payload);
   }
 
   updatePost(id: number, payload: Partial<PostInterface>): Observable<PostInterface> {
-    return this.http.put<PostInterface>(`${this.apiUrl}/post/${id}`, payload);
+    return this.http.put<PostInterface>(`${this.apiUrl}/posts/${id}`, payload);
   }
 
   deletePost(id: number): Observable<PostInterface> {
-    return this.http.delete<PostInterface>(`${this.apiUrl}/post/${id}`);
+    return this.http.delete<PostInterface>(`${this.apiUrl}/posts/${id}`);
   }
 }

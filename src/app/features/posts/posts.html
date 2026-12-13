@@ -1,1 +1,124 @@
-<p>posts works!</p>
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Posts</h1>
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        Manage all posts in your application.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+    >
+      + Add Post
+    </button>
+  </div>
+
+  <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()"
+      placeholder="Search posts..."
+      class="me-2 w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white sm:max-w-sm"
+    />
+
+    <button
+      type="button"
+      (click)="onSearch()"
+      class="mt-3 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+    >
+      Search
+    </button>
+  </div>
+
+  <div
+    class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900"
+  >
+    @if (posts$ | async; as state) {
+      @if (state.loading) {
+        <div class="p-10 text-center text-gray-500">Loading Posts...</div>
+      } @else if (state.error) {
+        <div class="p-10 text-center text-red-500">
+          {{ state.error }}
+          <button type="button" (click)="loadPosts()" class="ml-2 font-medium text-indigo-600">
+            Retry
+          </button>
+        </div>
+      } @else {
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-50 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+              <tr>
+                <th class="px-6 py-4 font-semibold">Post</th>
+                <th class="px-6 py-4 font-semibold">Tags</th>
+                <th class="px-6 py-4 font-semibold">Reactions</th>
+                <th class="px-6 py-4 font-semibold">Views</th>
+                <th class="px-6 py-4 text-right font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+              @for (post of state.posts; track post.id) {
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                  <td class="max-w-md px-6 py-4">
+                    <p class="font-semibold text-gray-900 dark:text-white">
+                      {{ post.title }}
+                    </p>
+                    <p class="mt-1 truncate text-gray-500 dark:text-gray-400">
+                      {{ post.body }}
+                    </p>
+                  </td>
+
+                  <td class="px-6 py-4">
+                    <div class="flex flex-wrap gap-1">
+                      @for (tag of post.tags; track tag) {
+                        <span
+                          class="rounded-md bg-indigo-50 px-2 py-1 text-xs text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300"
+                        >
+                          {{ tag }}
+                        </span>
+                      }
+                    </div>
+                  </td>
+
+                  <td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+                    <span class="text-green-600"> {{ post.reactions.likes }} Likes </span>
+                    <span class="mx-1">/</span>
+                    <span class="text-red-500"> {{ post.reactions.dislikes }} Dislikes </span>
+                  </td>
+
+                  <td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+                    {{ post.views }}
+                  </td>
+
+                  <td class="px-4 py-4">
+                    <button
+                      type="button"
+                      (click)="openEditPost(post)"
+                      title="Edit User"
+                      class="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                    >
+                      <lucide-icon [img]="Pencil" [size]="18"></lucide-icon>
+                    </button>
+                    <button
+                      type="button"
+                      (click)="deletePost(post)"
+                      title="Delete User"
+                      class="rounded-lg p-2 text-red-600 hover:bg-red-50"
+                    >
+                      <lucide-icon [img]="Trash2" [size]="18"></lucide-icon>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td class="px-6 text-center py-10 text-gray-500" colspan="5">No posts found</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>
