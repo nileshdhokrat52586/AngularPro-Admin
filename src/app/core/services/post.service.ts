@@ -1,0 +1,33 @@
+import { inject, Injectable } from '@angular/core';
+import { CreatePostRequest, Post as PostInterface, PostResponse } from '../../models/post.model';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { API_CONSTANTS } from '../constants/api.constants';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Post {
+  private http = inject(HttpClient);
+  private apiUrl = `${API_CONSTANTS.BASE_URL}`;
+
+  getPosts(limit = 10, skip = 0): Observable<PostResponse> {
+    return this.http.get<PostResponse>(`${this.apiUrl}/post?limit=${limit}$skip=${skip}`);
+  }
+
+  getPostById(id: number): Observable<PostInterface> {
+    return this.http.get<PostInterface>(`${this.apiUrl}/post/${id}`);
+  }
+
+  createPost(payload: CreatePostRequest): Observable<PostResponse> {
+    return this.http.post<PostResponse>(`${this.apiUrl}/post/add`, payload);
+  }
+
+  updatePost(id: number, payload: Partial<PostInterface>): Observable<PostInterface> {
+    return this.http.put<PostInterface>(`${this.apiUrl}/post/${id}`, payload);
+  }
+
+  deletePost(id: number): Observable<PostInterface> {
+    return this.http.delete<PostInterface>(`${this.apiUrl}/post/${id}`);
+  }
+}
