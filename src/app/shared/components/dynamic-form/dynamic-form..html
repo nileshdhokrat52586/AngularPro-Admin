@@ -1,0 +1,88 @@
+@if (form) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    (click)="onClose()"
+  >
+    <div
+      class="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">
+          {{ config.title }}
+        </h2>
+
+        <button
+          type="button"
+          (click)="onCancel()"
+          aria-label="Close form"
+          class="text-gray-500 hover:text-gray-800 dark:hover:text-white"
+        >
+          <lucide-angular [img]="X" [size]="20"></lucide-angular>
+        </button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+        @for (field of config.fields; track field.name) {
+          <div>
+            <label class="block text-sm font-medium mb-2 dark:text-white">
+              {{ field.label }}
+            </label>
+            @switch (field.type) {
+              @case ('textarea') {
+                <textarea
+                  [formControlName]="field.name"
+                  [placeholder]="field.placeholder || ''"
+                  rows="4"
+                  class="w-full rounded-lg border border-gray-300 px-4 py-3 dark:placeholder:text-white"
+                ></textarea>
+              }
+              @case ('select') {
+                <select
+                  [formControlName]="field.name"
+                  class="w-full rounded-lg border border-gray-300 px-3 py-4 text-gray-400 outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white"
+                >
+                  <option value="" disabled>
+                    {{ field.placeholder || 'Select ' + field.label }}
+                  </option>
+                  @for (option of field.options; track option.value) {
+                    <option [value]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+              }
+              @default {
+                <input
+                  [type]="field.type"
+                  [formControlName]="field.name"
+                  [placeholder]="field.placeholder || ''"
+                  class="w-full rounded-lg border border-gray-300 px-4 py-3 dark:placeholder:text-white dark:text-white"
+                />
+              }
+            }
+            @if (form.get(field.name)?.touched && form.get(field.name)?.invalid) {
+              <p class="mt-1 text-sm text-red-500">{{ field.label }} is required or invalid</p>
+            }
+            @if (field.hint) {
+              <p class="mt-1 text-xs text-gray-500">{{ field.hint }}</p>
+            }
+          </div>
+        }
+        <div class="flex justify-end gap-3 pt-4">
+          <button
+            type="button"
+            (click)="onCancel()"
+            class="rounded-lg border px-5 py-2.5 text-gray-600 hover:bg-gray-100 dark:text-white"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
+          >
+            {{ config.submitLabel }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
