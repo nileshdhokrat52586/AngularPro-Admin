@@ -7,6 +7,7 @@ export interface FormField {
   placeholder?: string;
   validators?: ValidatorFn[];
   options?: { label: string; value: string }[];
+  hint?: string;
 }
 
 export interface FormConfig {

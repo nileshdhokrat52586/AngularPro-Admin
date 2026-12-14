@@ -2,14 +2,22 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Post } from '../../core/services/post.service';
 import { Redux } from '../../core/services';
-import { postsFailure, postsStart, postsSuccess } from '../../store/posts/posts.slice';
-import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
+import {
+  addPostSuccess,
+  postsFailure,
+  postsStart,
+  postsSuccess,
+  updatePostSuccess,
+} from '../../store/posts/posts.slice';
+import { FormsModule, Validators } from '@angular/forms';
+import { LucideAngularModule, Pencil, Tags, Trash2 } from 'lucide-angular';
 import { PostResponse, Post as PostInterface } from '../../models/post.model';
+import { FormConfig } from '../../models/dynamic-form.model';
+import { DynamicForm } from '../../shared/components/dynamic-form/dynamic-form';
 
 @Component({
   selector: 'app-posts',
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, DynamicForm],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })
@@ -26,6 +34,43 @@ export class Posts implements OnInit {
   pageSize = 10;
   totalPost = 0;
   Math = Math;
+  openPost = false;
+  isEdit = false;
+  selectedPost: PostInterface | null = null;
+
+  formConfig: FormConfig = {
+    title: 'Add Post',
+    submitLabel: 'Create Post',
+    fields: [
+      {
+        label: 'Title',
+        name: 'title',
+        type: 'text',
+        placeholder: 'Enter post title',
+        validators: [Validators.required],
+      },
+      {
+        label: 'Description',
+        name: 'body',
+        type: 'textarea',
+        placeholder: 'Enter post description',
+        validators: [Validators.required, Validators.minLength(10)],
+      },
+      {
+        label: 'User ID',
+        name: 'userId',
+        type: 'number',
+        validators: [Validators.required, Validators.min(1)],
+      },
+      {
+        label: 'Tags',
+        name: 'tags',
+        type: 'text',
+        placeholder: 'angular,frontend, develoment',
+        hint: 'Separate multiple tags with commas',
+      },
+    ],
+  };
 
   ngOnInit(): void {
     this.loadPosts();
@@ -65,7 +110,55 @@ export class Posts implements OnInit {
     this.currentPage = page;
     this.loadPosts();
   }
-  openEditPost(post: PostInterface) {}
+  openAddPost() {
+    this.selectedPost = null;
+    this.openPost = true;
+    this.isEdit = false;
+  }
+  openEditPost(post: PostInterface) {
+    console.log(post);
+
+    this.selectedPost = post;
+    this.openPost = true;
+    this.isEdit = true;
+    this.formConfig = {
+      ...this.formConfig,
+      title: 'Edit Post',
+      submitLabel: 'Update Post',
+    };
+  }
+  savePost(payload: PostInterface) {
+    console.log(payload, this.selectedPost);
+
+    if (this.isEdit && this.selectedPost) {
+      this.postService.updatePost(this.selectedPost.id, payload).subscribe({
+        next: (res) => {
+          this.redux.dispatch(updatePostSuccess(res));
+          this.openPost = false;
+        },
+        error: (err) => {
+          console.error('Update post failed: ', err);
+        },
+      });
+    } else {
+      this.postService.createPost(payload).subscribe({
+        next: (res) => {
+          this.redux.dispatch(addPostSuccess(res));
+        },
+        error: (err) => {
+          console.error('create post failed:', err);
+        },
+        complete: () => {
+          this.openPost = false;
+          this.isEdit = false;
+        },
+      });
+    }
+  }
 
   deletePost(post: PostInterface) {}
+
+  closePost() {
+    this.openPost = false;
+  }
 }

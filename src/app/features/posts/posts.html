@@ -8,6 +8,7 @@
     </div>
     <button
       type="button"
+      (click)="openAddPost()"
       class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
     >
       + Add Post
@@ -121,4 +122,12 @@
       }
     }
   </div>
+  @if (openPost) {
+    <app-dynamic-form
+      [config]="formConfig"
+      [initialData]="selectedPost"
+      (formSubmit)="savePost($event)"
+      (cancel)="closePost()"
+    ></app-dynamic-form>
+  }
 </div>

@@ -19,8 +19,8 @@ export class Post {
     return this.http.get<PostInterface>(`${this.apiUrl}/posts/${id}`);
   }
 
-  createPost(payload: CreatePostRequest): Observable<PostResponse> {
-    return this.http.post<PostResponse>(`${this.apiUrl}/posts/add`, payload);
+  createPost(payload: CreatePostRequest): Observable<PostInterface> {
+    return this.http.post<PostInterface>(`${this.apiUrl}/posts/add`, payload);
   }
 
   updatePost(id: number, payload: Partial<PostInterface>): Observable<PostInterface> {
