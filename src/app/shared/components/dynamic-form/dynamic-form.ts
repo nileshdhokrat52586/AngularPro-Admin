@@ -23,7 +23,7 @@ export class DynamicForm implements OnChanges {
   readonly X = X;
 
   @Input() config!: FormConfig;
-  @Input() initialData: Record<string, any> = {};
+  @Input() initialData: Record<string, any> | null = null;
 
   @Output() formSubmit = new EventEmitter<any>();
   @Output() cancel = new EventEmitter<void>();
