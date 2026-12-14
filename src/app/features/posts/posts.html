@@ -47,7 +47,7 @@
           </button>
         </div>
       } @else {
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto w-full">
           <table class="w-full text-left text-sm">
             <thead class="bg-gray-50 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
               <tr>
@@ -60,7 +60,10 @@
             </thead>
             <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
               @for (post of state.posts; track post.id) {
-                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                <tr
+                  class="hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                  (click)="openPostDetails(post)"
+                >
                   <td class="max-w-md px-6 py-4">
                     <p class="font-semibold text-gray-900 dark:text-white">
                       {{ post.title }}
@@ -118,6 +121,31 @@
               }
             </tbody>
           </table>
+          <div class="flex items-center justify-between border-t w-full p-4 dark:border-gray-700">
+            <p class="text-sm text-gray-500">Total Posts:{{ state.total }}</p>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                [disabled]="currentPage === 1"
+                (click)="changePage(currentPage - 1)"
+                class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40 dark:text-white"
+              >
+                Previous
+              </button>
+              <span class="px-3 py-2 text-sm dark:text-white">
+                Page {{ currentPage }} of
+                {{ Math.ceil(state.total / pageSize) }}
+              </span>
+              <button
+                type="button"
+                [disabled]="currentPage * pageSize >= state.total"
+                (click)="changePage(currentPage + 1)"
+                class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40 dark:text-white"
+              >
+                Next
+              </button>
+            </div>
+          </div>
         </div>
       }
     }
@@ -129,5 +157,11 @@
       (formSubmit)="savePost($event)"
       (cancel)="closePost()"
     ></app-dynamic-form>
+  }
+  @if (showDetailsModel) {
+    <app-post-details
+      [post]="selectedPost"
+      (closePostDetails)="closePostDetails()"
+    ></app-post-details>
   }
 </div>

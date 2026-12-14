@@ -4,6 +4,7 @@ import { Post } from '../../core/services/post.service';
 import { Redux } from '../../core/services';
 import {
   addPostSuccess,
+  deletePostSuccess,
   postsFailure,
   postsStart,
   postsSuccess,
@@ -14,10 +15,11 @@ import { LucideAngularModule, Pencil, Tags, Trash2 } from 'lucide-angular';
 import { PostResponse, Post as PostInterface } from '../../models/post.model';
 import { FormConfig } from '../../models/dynamic-form.model';
 import { DynamicForm } from '../../shared/components/dynamic-form/dynamic-form';
+import { PostDetails } from '../post-details/post-details';
 
 @Component({
   selector: 'app-posts',
-  imports: [CommonModule, FormsModule, LucideAngularModule, DynamicForm],
+  imports: [CommonModule, FormsModule, LucideAngularModule, DynamicForm, PostDetails],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })
@@ -37,6 +39,7 @@ export class Posts implements OnInit {
   openPost = false;
   isEdit = false;
   selectedPost: PostInterface | null = null;
+  showDetailsModel = false;
 
   formConfig: FormConfig = {
     title: 'Add Post',
@@ -79,7 +82,10 @@ export class Posts implements OnInit {
   loadPosts(): void {
     const skip = (this.currentPage - 1) * this.pageSize;
     this.redux.dispatch(postsStart());
-    this.postService.getPosts(this.pageSize, skip).subscribe({
+    const request = this.searchTerm.trim()
+      ? this.postService.searchPost(this.searchTerm.trim(), this.pageSize, skip)
+      : this.postService.getPosts(this.pageSize, skip);
+    request.subscribe({
       next: (res) => {
         this.totalPost = res.total;
         this.redux.dispatch(
@@ -110,11 +116,25 @@ export class Posts implements OnInit {
     this.currentPage = page;
     this.loadPosts();
   }
+
   openAddPost() {
     this.selectedPost = null;
     this.openPost = true;
     this.isEdit = false;
   }
+
+  openPostDetails(post: PostInterface) {
+    console.log(post);
+
+    this.selectedPost = post;
+    this.showDetailsModel = true;
+    this.isEdit = false;
+  }
+  closePostDetails() {
+    this.selectedPost = null;
+    this.showDetailsModel = false;
+  }
+
   openEditPost(post: PostInterface) {
     console.log(post);
 
@@ -127,6 +147,7 @@ export class Posts implements OnInit {
       submitLabel: 'Update Post',
     };
   }
+
   savePost(payload: PostInterface) {
     console.log(payload, this.selectedPost);
 
@@ -156,7 +177,18 @@ export class Posts implements OnInit {
     }
   }
 
-  deletePost(post: PostInterface) {}
+  deletePost(post: PostInterface) {
+    const confirmed = confirm(`Are you sure you want to delete this post`);
+    if (!confirmed) return;
+    this.postService.deletePost(post.id).subscribe({
+      next: (res) => {
+        this.redux.dispatch(deletePostSuccess(post.id));
+      },
+      error: () => {
+        console.error('Unable to delete post. Please try again.');
+      },
+    });
+  }
 
   closePost() {
     this.openPost = false;

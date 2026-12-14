@@ -23,6 +23,12 @@ export class Post {
     return this.http.post<PostInterface>(`${this.apiUrl}/posts/add`, payload);
   }
 
+  searchPost(query: string, limit = 10, skip = 0): Observable<PostResponse> {
+    return this.http.get<PostResponse>(
+      `${this.apiUrl}/posts/search?q=${encodeURIComponent(query)}&limit=${limit}&skip=${skip}`,
+    );
+  }
+
   updatePost(id: number, payload: Partial<PostInterface>): Observable<PostInterface> {
     return this.http.put<PostInterface>(`${this.apiUrl}/posts/${id}`, payload);
   }
