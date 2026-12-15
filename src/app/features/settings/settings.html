@@ -1,1 +1,119 @@
-<p>settings works!</p>
+<div class="space-y-6">
+  <div>
+    <h1 class="text-gray-900 text-2xl font-bold dark:text-white">Settings</h1>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+      Manage your application preferences.
+    </p>
+  </div>
+
+  <div
+    class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+  >
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Appearance</h2>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+      Customize how AngularPro admin looks.
+    </p>
+
+    <div class="items-center justify-between mt-4 flex">
+      <div>
+        <p class="font-medium text-gray-800 dark:text-gray-200">Theme</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Switch between light and dark mode</p>
+      </div>
+
+      <div class="flex gap-3">
+        <button
+          type="button"
+          (click)="changeTheme('light')"
+          [class.border-indigo-600]="currentTheme === 'light'"
+          [class.bg-indigo-50]="currentTheme === 'light'"
+          class="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium dark:border-gray-600 dark:text-white"
+        >
+          ☀️ Light
+        </button>
+
+        <button
+          type="button"
+          (click)="changeTheme('dark')"
+          [class.border-indigo-600]="currentTheme === 'dark'"
+          [class.bg-indigo-50]="currentTheme === 'dark'"
+          class="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium dark:border-gray-600 dark:text-white"
+        >
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+  >
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Notifications</h2>
+    <div class="mt-4 flex items-center justify-between">
+      <div>
+        <p class="font-medium text-gray-800 dark:text-gray-200">Enable notifications</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Receive application notifications.</p>
+      </div>
+
+      <button
+        type="button"
+        (click)="toggleNotifications()"
+        [class.bg-indigo-600]="notificationsEnabled"
+        [class.bg-gray-300]="!notificationsEnabled"
+        class="relative h-6 w-11 rounded-full transition-colors"
+      >
+        <span
+          class="absolute top-1 h-4 w-4 rounded-full bg-white transition-all"
+          [class.left-6]="notificationsEnabled"
+          [class.left-1]="!notificationsEnabled"
+        >
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+  >
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Preferences</h2>
+    <div class="mt4 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div>
+        <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+          Language
+        </label>
+        <select
+          [(ngModel)]="selectedLanguage"
+          (change)="selectedLanguage = $any($event.target).value"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+        >
+          @for (language of languages; track language.value) {
+            <option [value]="language.value">{{ language.label }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+          Timezone
+        </label>
+
+        <select
+          [(ngModel)]="selectedTimezone"
+          (change)="selectedTimezone = $any($event.target).value"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+        >
+          @for (timezone of timezones; track timezone.value) {
+            <option [value]="timezone.value">
+              {{ timezone.label }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="justify-end flex">
+    <button
+      class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+      (click)="saveSettings()"
+    >
+      Save Settings
+    </button>
+  </div>
+</div>
