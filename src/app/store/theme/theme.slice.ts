@@ -18,6 +18,7 @@ const themeslice = createSlice({
     },
     toggleTheme: (state) => {
       state.mode = state.mode === 'light' ? 'dark' : 'light';
+      sessionStorage.setItem('theme', state.mode);
     },
   },
 });

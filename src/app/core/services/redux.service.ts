@@ -35,21 +35,21 @@ export class Redux {
     const emitState = () => subscriber.next(store.getState().theme);
     emitState();
     const unsubscribe = store.subscribe(emitState);
-    unsubscribe;
+    return unsubscribe;
   }).pipe(distinctUntilChanged());
 
   users$: Observable<UsersState> = new Observable<UsersState>((subscriber) => {
     const emitState = () => subscriber.next(store.getState().users);
     emitState();
     const unsubscribe = store.subscribe(emitState);
-    unsubscribe;
+    return unsubscribe;
   }).pipe(distinctUntilChanged());
 
   posts$: Observable<PostState> = new Observable<PostState>((subcriber) => {
     const emitState = () => subcriber.next(store.getState().posts);
     emitState();
     const unsubscribe = store.subscribe(emitState);
-    unsubscribe;
+    return unsubscribe;
   }).pipe(distinctUntilChanged());
 
   dispatch = store.dispatch;
