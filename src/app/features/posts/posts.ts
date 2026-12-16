@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Post } from '../../core/services/post.service';
-import { Redux } from '../../core/services';
+import { NotificationService, Redux } from '../../core/services';
 import {
   addPostSuccess,
   deletePostSuccess,
@@ -26,6 +26,7 @@ import { PostDetails } from '../post-details/post-details';
 export class Posts implements OnInit {
   private postService = inject(Post);
   private redux = inject(Redux);
+  private notificationService = inject(NotificationService);
 
   posts$ = this.redux.posts$;
   readonly Pencil = Pencil;
@@ -155,6 +156,17 @@ export class Posts implements OnInit {
       this.postService.updatePost(this.selectedPost.id, payload).subscribe({
         next: (res) => {
           this.redux.dispatch(updatePostSuccess(res));
+          this.notificationService.addNotification(
+            'Post Updated',
+            `"${res.title}" was updated successfully.`,
+            'post',
+          );
+
+          this.notificationService.addActivity(
+            'Post Updated',
+            `Updated post "${res.title}".`,
+            'post',
+          );
           this.openPost = false;
         },
         error: (err) => {
@@ -165,6 +177,17 @@ export class Posts implements OnInit {
       this.postService.createPost(payload).subscribe({
         next: (res) => {
           this.redux.dispatch(addPostSuccess(res));
+          this.notificationService.addNotification(
+            'Post Created',
+            `"${res.title}" was created successfully.`,
+            'post',
+          );
+
+          this.notificationService.addActivity(
+            'Post Created',
+            `Created post "${res.title}".`,
+            'post',
+          );
         },
         error: (err) => {
           console.error('create post failed:', err);
@@ -183,6 +206,17 @@ export class Posts implements OnInit {
     this.postService.deletePost(post.id).subscribe({
       next: (res) => {
         this.redux.dispatch(deletePostSuccess(post.id));
+        this.notificationService.addNotification(
+          'Post Deleted',
+          `"${post.title}" was deleted successfully.`,
+          'post',
+        );
+
+        this.notificationService.addActivity(
+          'Post Deleted',
+          `Deleted post "${post.title}".`,
+          'post',
+        );
       },
       error: () => {
         console.error('Unable to delete post. Please try again.');
