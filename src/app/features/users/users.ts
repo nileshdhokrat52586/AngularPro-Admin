@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Redux, User } from '../../core/services';
+import { NotificationService, Redux, User } from '../../core/services';
 import {
   addUserSuccess,
   deleteUserSuccess,
@@ -26,6 +26,7 @@ export class Users {
   Math = Math;
   private userService = inject(User);
   private redux = inject(Redux);
+  private notificationService = inject(NotificationService);
 
   users$ = this.redux.users$;
   readonly Pencil = Pencil;
@@ -120,6 +121,18 @@ export class Users {
       this.userService.updateUser(this.selectedUserId, payload).subscribe({
         next: (res) => {
           this.redux.dispatch(updateUsersSuccess(res));
+          this.notificationService.addNotification(
+            'User Updated',
+            `${payload.firstName} ${payload.lastName} was updated successfully.`,
+            'user',
+          );
+
+          this.notificationService.addActivity(
+            'User Updated',
+            `Updated user ${payload.firstName} ${payload.lastName}.`,
+            'user',
+          );
+
           this.closeForm();
         },
         error: () => {
@@ -130,6 +143,18 @@ export class Users {
       this.userService.createUser(payload).subscribe({
         next: (res) => {
           this.redux.dispatch(addUserSuccess(res));
+          this.notificationService.addNotification(
+            'User Created',
+            `${payload.firstName} ${payload.lastName} was created successfully.`,
+            'user',
+          );
+
+          this.notificationService.addActivity(
+            'User Created',
+            `Created user ${payload.firstName} ${payload.lastName}.`,
+            'user',
+          );
+
           this.closeForm();
         },
         error: () => {
@@ -184,6 +209,17 @@ export class Users {
     this.userService.deleteUser(user.id).subscribe({
       next: () => {
         this.redux.dispatch(deleteUserSuccess(user.id));
+        this.notificationService.addNotification(
+          'User Deleted',
+          `${user.firstName} ${user.lastName} was deleted successfully.`,
+          'user',
+        );
+
+        this.notificationService.addActivity(
+          'User Deleted',
+          `Deleted user ${user.firstName} ${user.lastName}.`,
+          'user',
+        );
       },
       error: (err) => {
         console.error('Delete user failed:', err);

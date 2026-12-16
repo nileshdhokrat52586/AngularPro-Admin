@@ -98,7 +98,7 @@
                   <td class="px-4 py-4">
                     <button
                       type="button"
-                      (click)="openEditPost(post)"
+                      (click)="$event.stopPropagation(); openEditPost(post)"
                       title="Edit User"
                       class="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
                     >
@@ -106,7 +106,7 @@
                     </button>
                     <button
                       type="button"
-                      (click)="deletePost(post)"
+                      (click)="$event.stopPropagation(); deletePost(post)"
                       title="Delete User"
                       class="rounded-lg p-2 text-red-600 hover:bg-red-50"
                     >
