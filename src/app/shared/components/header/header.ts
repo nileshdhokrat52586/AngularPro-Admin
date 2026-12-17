@@ -42,7 +42,7 @@ export class Header implements OnDestroy {
     this.notificationService.clearNotications();
     this.notificationTimer = setTimeout(() => {
       this.showNotifications.set(false);
-    }, 2000);
+    }, 500);
   }
 
   constructor() {

@@ -16,10 +16,18 @@ import { PostResponse, Post as PostInterface } from '../../models/post.model';
 import { FormConfig } from '../../models/dynamic-form.model';
 import { DynamicForm } from '../../shared/components/dynamic-form/dynamic-form';
 import { PostDetails } from '../post-details/post-details';
+import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-posts',
-  imports: [CommonModule, FormsModule, LucideAngularModule, DynamicForm, PostDetails],
+  imports: [
+    CommonModule,
+    FormsModule,
+    LucideAngularModule,
+    DynamicForm,
+    PostDetails,
+    ConfirmDialog,
+  ],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })
@@ -41,6 +49,8 @@ export class Posts implements OnInit {
   isEdit = false;
   selectedPost: PostInterface | null = null;
   showDetailsModel = false;
+  showDeleteDialog = false;
+  deleteMessage = '';
 
   formConfig: FormConfig = {
     title: 'Add Post',
@@ -131,6 +141,16 @@ export class Posts implements OnInit {
     this.showDetailsModel = true;
     this.isEdit = false;
   }
+  openDelete(post: PostInterface) {
+    this.deleteMessage = 'Are you sure you want to delete this post';
+    this.selectedPost = post;
+    this.showDeleteDialog = true;
+  }
+  cancelDelete() {
+    this.showDeleteDialog = false;
+    this.selectedPost = null;
+    this.deleteMessage = '';
+  }
   closePostDetails() {
     this.selectedPost = null;
     this.showDetailsModel = false;
@@ -201,11 +221,10 @@ export class Posts implements OnInit {
   }
 
   deletePost(post: PostInterface) {
-    const confirmed = confirm(`Are you sure you want to delete this post`);
-    if (!confirmed) return;
     this.postService.deletePost(post.id).subscribe({
       next: (res) => {
         this.redux.dispatch(deletePostSuccess(post.id));
+        this.showDeleteDialog = false;
         this.notificationService.addNotification(
           'Post Deleted',
           `"${post.title}" was deleted successfully.`,
@@ -220,6 +239,7 @@ export class Posts implements OnInit {
       },
       error: () => {
         console.error('Unable to delete post. Please try again.');
+        this.showDeleteDialog = false;
       },
     });
   }

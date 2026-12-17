@@ -15,10 +15,11 @@ import { FormConfig } from '../../models/dynamic-form.model';
 import { UsersResponse, User as UserInterface } from '../../models/user.model';
 import { DynamicForm } from '../../shared/components/dynamic-form/dynamic-form';
 import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
+import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-users',
-  imports: [CommonModule, FormsModule, DynamicForm, LucideAngularModule],
+  imports: [CommonModule, FormsModule, DynamicForm, LucideAngularModule, ConfirmDialog],
   templateUrl: './users.html',
   styleUrl: './users.css',
 })
@@ -37,6 +38,8 @@ export class Users {
   pageSize = 10;
   showForm = false;
   isEditMode = false;
+  showDeleteDialog = false;
+  deleteMessage = '';
 
   selectedUserId: number | null = null;
   selectedUser: UserInterface | null = null;
@@ -202,13 +205,16 @@ export class Users {
 
     this.showForm = true;
   }
+  openDelete(user: UserInterface) {
+    this.selectedUser = user;
+    this.deleteMessage = `Are you sure you want to delete ${user.firstName} ${user.lastName}`;
+    this.showDeleteDialog = true;
+  }
   deleteUser(user: UserInterface) {
-    const confirmed = confirm(`Are you sure you want to delete ${user.firstName} ${user.lastName}`);
-    if (!confirmed) return;
-
     this.userService.deleteUser(user.id).subscribe({
       next: () => {
         this.redux.dispatch(deleteUserSuccess(user.id));
+        this.showDeleteDialog = false;
         this.notificationService.addNotification(
           'User Deleted',
           `${user.firstName} ${user.lastName} was deleted successfully.`,
@@ -223,6 +229,7 @@ export class Users {
       },
       error: (err) => {
         console.error('Delete user failed:', err);
+        this.showDeleteDialog = false;
       },
     });
   }
@@ -231,6 +238,7 @@ export class Users {
     this.showForm = false;
     this.selectedUser = null;
     this.selectedUserId = null;
+    this.showDeleteDialog = false;
 
     this.redux.dispatch(setSelectedUser(null));
   }

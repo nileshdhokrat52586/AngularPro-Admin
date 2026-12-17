@@ -87,7 +87,7 @@
                       </button>
                       <button
                         type="button"
-                        (click)="deleteUser(user)"
+                        (click)="openDelete(user)"
                         title="Delete User"
                         class="rounded-lg p-2 text-red-600 hover:bg-red-50"
                       >
@@ -140,5 +140,13 @@
       (formSubmit)="saveUser($event)"
       (cancel)="closeForm()"
     />
+  }
+  @if (showDeleteDialog && selectedUser) {
+    <app-confirm-dialog
+      [isOpen]="true"
+      [message]="deleteMessage"
+      (confirm)="deleteUser(selectedUser)"
+      (cancel)="closeForm()"
+    ></app-confirm-dialog>
   }
 </div>

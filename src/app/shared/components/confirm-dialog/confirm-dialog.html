@@ -1,0 +1,46 @@
+@if (isOpen) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    (click)="cancel.emit()"
+  >
+    <div
+      class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="mb-4 flex justify-center">
+        <div
+          class="flex h-14 w-14 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30"
+        >
+          <lucide-icon [img]="AlertTriangle" [size]="28" class="text-red-600" />
+        </div>
+      </div>
+
+      <div class="text-center">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
+          {{ title }}
+        </h2>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          {{ message }}
+        </p>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button
+          type="button"
+          [disabled]="loading"
+          (click)="cancel.emit()"
+          class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          [disabled]="loading"
+          (click)="confirm.emit()"
+          class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ loading ? 'Deleting...' : confirmText }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
